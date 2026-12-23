@@ -34,7 +34,7 @@ run p1_phi_cv         src/p1_phi_cv.py
 run p1_tables         src/p1_tables.py
 run p1_pysr_settings  src/p1_pysr_settings.py
 
-# Part 1: tests of the published law
+# Part 1: tests of the published correlation
 run p6_basis          src/revision/p6_basis.py
 run heldout_errors    src/revision/p6_heldout_errors.py
 run p1_heldout        src/revision/p1_heldout.py
