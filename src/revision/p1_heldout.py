@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Held-out scores of Part 1: per campaign (Table 2), M-W inside and
-outside its validity window, bias (Table S8), fall regime and the W
-gate (Table S5), the slender-body term on fibres, and a per-family
+"""Held-out scores of Part 1: per campaign (Table 3), M-W inside and
+outside its validity window, bias (Table S6), fall regime and the W
+gate (Table S9), the slender-body term on fibres, and a per-family
 recount.
 
 Two SR-3D rows throughout: "search procedure", the expression each
 repetition selected (its selection.json), and "equation (1)", which is
-eq. (1) with a and b refitted on that repetition's training families.
+eq. (18) with a and b refitted on that repetition's training families.
 The published formulations fit nothing, so for them the fold only
 decides which rows are scored.
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Test unsteady-motion extensions of eq. (1) on the 20 held-out sets.
+"""Test unsteady-motion extensions of eq. (18) on the 20 held-out sets.
 
 a and b keep their values from final.json; only the new parameters
 are fitted, on each repetition's training half. With --joint, a and b
 are refitted together with them (unsteady_joint.csv).
 
-The residual of eq. (1) concentrates on spiral and chaotic fallers
-(Re > 300, Table S5), and there it is mostly a per-particle offset
+The residual of eq. (18) concentrates on spiral and chaotic fallers
+(Re > 300, Table S9), and there it is mostly a per-particle offset
 that tracks porosity, so a shape factor could in principle remove it.
 Correcting the projected area would scale the whole C_D, Stokes term
 included, while a wake effect must vanish as Re -> 0, so the
@@ -89,7 +89,7 @@ FORMS = {
 
 
 def assemble(d, p_pub, form, p, u, am):
-    """C_D of eq. (1) with the extension applied; returns
+    """C_D of eq. (18) with the extension applied; returns
     (C_D, C_S, C_T, Newton term)."""
     cs_hs, ct, newt, w, sl = H.parts(d)
     cs = (1 - KAPPA*w)*cs_hs + KAPPA*w*sl
@@ -106,7 +106,7 @@ def assemble(d, p_pub, form, p, u, am):
 
 
 def speed(d, cs, ct, NG):
-    """Fall speed: bisection for Re in C_D Re^2 = X (eq. 3)."""
+    """Fall speed: bisection for Re in C_D Re^2 = X (eq. 2)."""
     X = d.X.values
     lo, hi = np.full(len(X), 1e-4), np.full(len(X), 1e7)
     for _ in range(80):

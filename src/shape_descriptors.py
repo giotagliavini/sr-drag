@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Compute the 3D shape descriptors (Table S2) of STL meshes, one JSON each.
+Compute the 3D shape descriptors (Table 2) of STL meshes, one JSON each.
 
 HP_004.stl gives HP_004.json. The projected area ("shadow") is the
 shapely union of all face triangles projected onto the viewing plane,

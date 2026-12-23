@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Count, per feature, the repetitions that offered it to PySR, that
 produced an admissible candidate using it, and that selected it, with
-the median BIC gap (eq. 16) of its best candidate to the winner.
+the median BIC gap (eq. 15) of its best candidate to the winner.
 
 Supports the statement that W and I*_dyn were offered in every
 repetition and never selected. Reads results/p1_hs/rep*/selection.json

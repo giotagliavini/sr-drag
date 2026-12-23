@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Compare the mesh CSF with the silhouette CSF_2 on the laboratory
-particles, by dataset and habit class (Table S10).
+particles, by dataset and habit class (Table S1).
 
 CSF = S/sqrt(L I) from the mesh; CSF_2 = alpha d_mean/sqrt(d_max d_min)
-from three camera views (eq. 4, computed in src_2D/p3_frame.py). Read
+from three camera views (eq. 3, computed in src_2D/p3_frame.py). Read
 from results_2D_armB<TAG>/p3_frame.csv, all Re.
 
 Per particle: CSF_2/CSF, Phi_perp,2/Phi_perp, and A/A_p = 1/psi, where
 psi = A_p/A_cam = Cd_obs/Cd (see p3_frame.py); A_p varies by run for
 TRAIL (per-run area ratio), so A/A_p is the particle median over runs.
-delta(CSF_2) - delta(CSF) = a^CSF_2 - a^CSF with a of eq. (1)
+delta(CSF_2) - delta(CSF) = a^CSF_2 - a^CSF with a of eq. (18)
 (b cancels).
 
 Habit classes as in Table 1 (the mapping of p1_group_holdout.py);
@@ -34,7 +34,7 @@ import p1_group_holdout as GH                               # noqa: E402
 
 _TAG = os.environ.get('P1_TAG', '')
 OUT = os.path.join(P, 'results', 'revision_2026-10-27' + _TAG)
-A = 0.7346                                   # a of eq. (1)
+A = 0.7346                                   # a of eq. (18)
 
 CLASS = {}
 for n in GH.PLATE:
@@ -77,7 +77,7 @@ def main():
     pt['r_perp'] = pt.perp2/pt.perp
     pt['ddelta'] = A**pt.csf2 - A**pt.CSF
     pt['dCN_pct'] = 100*(10**pt.ddelta - 1)
-    # last column of Table S10: size of the change, whatever its sign
+    # last column of Table S1: size of the change, whatever its sign
     pt['absdCN_pct'] = 100*(10**pt.ddelta.abs() - 1)
     pt.to_csv(os.path.join(OUT, 'A7_csf_transfer_particles.csv'),
               index=False)

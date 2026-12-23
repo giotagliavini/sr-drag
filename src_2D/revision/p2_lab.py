@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Part 2 laboratory numbers: held-out drag and speed errors (Table 3),
-bias and spread (Table S8), paired comparisons against SR-2D, the
+"""Part 2 laboratory numbers: held-out drag and speed errors (Table 4),
+bias and spread (Table S6), paired comparisons against SR-2D, the
 drag-speed consistency identity, the retrieved-mass ratio, a refit of
 a and b per fold, run counts and bias by Re. Other Part 2 scripts
 import load, preds and the formulation names from here.
 
 Three formulations, all on Re_obs > 10 and the same 20 held-out family
 sets:
-  SR-2D          eq. (1) with silhouette inputs (eq. 4) and the Part 1
+  SR-2D          eq. (18) with silhouette inputs (eq. 3) and the Part 1
                  constants, delta = a^csf2 + b, kappa = 1;
   scaffold       the same scaffold with delta = 0;
   H-W            Heymsfield-Westbrook as published, solved from the
@@ -292,7 +292,7 @@ def p2_8(d, per_rep, folds, a, b):
     import p1_structures as ST
     d3 = H.load()
 
-    # fit and evaluate the same form: the reported eq. (1) template
+    # fit and evaluate the same form: the reported eq. (18) template
     eq15, p0_eq = p1_law.fn3()
     rows = []
     for r, m, p in per_rep:

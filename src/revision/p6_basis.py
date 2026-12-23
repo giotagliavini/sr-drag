@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Held-out error basis shared by the revised figures, built on
-p1_heldout.build() (the source of Table 2), so the refit and the folds
+p1_heldout.build() (the source of Table 3), so the refit and the folds
 are not re-implemented here.
 
 Every printed error is held-out: per repetition, the MAPE over the runs
 of the families it held out, then the mean over repetitions. The plotted
 SR-3D prediction of a run is the mean, over the repetitions that held its
-family out, of eq. (1) refitted on that repetition's training families.
+family out, of eq. (18) refitted on that repetition's training families.
 
     from p6_basis import basis
     B = basis()
     B.mape('SR-3D, equation (1)', B.m_trail)     -> (mean, sd, n_reps)
     B.pred('SR-3D, equation (1)')                -> (cd, v, n_held) per run
 
-The key 'SR-3D, equation (1)' is the row name p1_heldout uses for eq. (1).
+The key 'SR-3D, equation (1)' is the row name p1_heldout uses for eq. (18).
 """
 import os
 import sys

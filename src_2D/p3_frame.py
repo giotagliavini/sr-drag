@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build the Part 2 frame: the Part 1 scaffold with 2D (silhouette) inputs,
-one row per run, used by the SR-2D search (eq. 17).
+one row per run, used by the SR-2D search (eq. 16).
 
-The scaffold of eq. (1) is kept (both asymptotic limits, the slender gate,
+The scaffold of eq. (18) is kept (both asymptotic limits, the slender gate,
 monotonicity, the sphere limit), and each 3D input is replaced by its 2D
-counterpart from dimensional reduction (eq. 4): surface -> perimeter,
+counterpart from dimensional reduction (eq. 3): surface -> perimeter,
 volume -> area, projected area -> projected width. Each is a direct
 measurement, not a regression estimate:
 
@@ -72,7 +72,7 @@ import p1_hs as H
 OUT = os.path.join(P, 'results_2D_armB' + _TAG)
 CAMS = ['masc0', 'masc36', 'masc72']
 # The vocabulary is the 2D counterpart of Part 1's, feature by feature
-# (Table S2), built only from what MASCDB ships (area, perim, Dmax,
+# (Table 2), built only from what MASCDB ships (area, perim, Dmax,
 # eq_radius, ell_fit_a_r) over the three horizontal cameras.
 #
 #   2D feature   definition                      3D parent

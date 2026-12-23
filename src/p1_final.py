@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refits the two constants a, b of the reported correction on all 33
 families and writes results/p1_hs<TAG>/final.json and
-paper_tables/final_formula.csv (the constants of Table S1).
+paper_tables/final_formula.csv (the constants of Table S4).
 
     P1_TAG=<tag> python src/p1_final.py
 
@@ -9,9 +9,9 @@ The expression is read from results/p1_hs<TAG>/all/selection.json, the
 selection of the all-families search, and never typed here, so the
 reported equation is the selection by construction. Only a and b are
 fitted; C_T and C_N are Holzer-Sommerfeld and kappa in the slender-body
-blend of eq. (11) is fixed at 1.
+blend of eq. (10) is fixed at 1.
 
-    C_D = C_S/Re + C_T/sqrt(Re) + C_N^HS 10^delta          eq. (1)
+    C_D = C_S/Re + C_T/sqrt(Re) + C_N^HS 10^delta          eq. (18)
 
 The accuracy claim is the cross-validated one in cv_summary.csv; the
 in-sample errors printed here are for reference only.

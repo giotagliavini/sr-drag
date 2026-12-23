@@ -64,8 +64,8 @@ def d6():
     """Held-out C_D error on the fiber families with and without the
     slender-body term.
 
-    kappa = 0 is eq. (1) with the H-S viscous coefficient alone, kappa = 1
-    the blend of eq. (11). The two constants are refitted on each
+    kappa = 0 is eq. (18) with the H-S viscous coefficient alone, kappa = 1
+    the blend of eq. (10). The two constants are refitted on each
     repetition's training families separately for each kappa, so neither
     borrows the other's constants.
     """
@@ -132,7 +132,7 @@ def d2():
 
 
 def d4():
-    """Part 2 by dataset with spreads (Table 3), and the cost of the
+    """Part 2 by dataset with spreads (Table 4), and the cost of the
     silhouettes."""
     g = pd.read_csv(os.path.join(OUT, 'P2_campaign_full.csv'))
     keep = ['campaign', 'law', 'n_reps', 'drag_flake', 'drag_flake_sd',
@@ -155,7 +155,7 @@ def d4():
 
 
 def d5():
-    """Field retrieval by hydrometeor class (Table S11), with the
+    """Field retrieval by hydrometeor class (Table 5), with the
     all-class rows."""
     bc = pd.read_csv(os.path.join(OUT, 'P2_deploy_byclass.csv'))
     al = pd.read_csv(os.path.join(OUT, 'P2_deploy_allclass_rows.csv'))

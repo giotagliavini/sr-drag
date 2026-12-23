@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Field mass-size relations m = a d_max^b retrieved from the 95450
 deployable MASCDB flakes with SR-2D, the H-S scaffold on 2D inputs, and
-H-W (Table 4, Fig. 6), with the per-class exponents (Table S11).
+H-W (Table 6, Fig. 8), with the per-class exponents (Table 5).
 
 SR-2D and H-W differ in exponent by 0.24 to 0.26 whatever the estimator
 (OLS, binned medians, reduced major axis); the spread across estimators
@@ -135,7 +135,7 @@ def main():
          for c in pvc.index if (cls == c).any()})
     print(f'  slender gate fires on {100*float((_w > 0.5).mean()):.3f} % '
           f'of the deployable flakes')
-    # the aggregate row stays here as well as in Table 4; only the
+    # the aggregate row stays here as well as in Table 6; only the
     # pooled ALL row is dropped
     pvc = pvc.drop(index=[i for i in ('ALL',) if i in pvc.index])
     pvc = pvc.sort_values('n', ascending=False)
@@ -218,7 +218,7 @@ def main():
            r'\end{table}' '\n')
     # `tex` is not written: this script produces the numbers only
     t.to_csv(os.path.join(OUT, 'P2_deploy_table.csv'), index=False)
-    # Table S11 also gives the median effective density with SR-2D and
+    # Table 5 also gives the median effective density with SR-2D and
     # H-W, and two all-class rows, the second without the flakes with
     # A_r,2 < 0.2
     _L = MD.law(d)
@@ -247,7 +247,7 @@ def main():
     pvc.to_csv(os.path.join(OUT, 'P2_deploy_byclass.csv'))
     print('  -> P2_deploy_table.csv, P2_deploy_byclass.csv')
 
-    # Fig. 6
+    # Fig. 8
     fig, ax = plt.subplots(figsize=(9.6, 7.4))
     D = np.logspace(np.log10(1.2), np.log10(8.0), 200)
     s = t[t.subset == 'all flakes'].set_index('law')

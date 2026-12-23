@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bar charts of the Part 2 laboratory errors per dataset: fall speed
 (figP2_01_speed) and drag (figP2_S1_drag). p6_part2_figs.py reuses
-draw_into for the panels of Fig. 5. Each figure pairs a one-particle
+draw_into for the panels of Fig. 7. Each figure pairs a one-particle
 panel with a population panel:
 
   total retrieved mass   the speed is measured, the mass is not, so
@@ -64,7 +64,7 @@ SUPP = [('drag_flake', r'drag $C_D$, one particle', 96),
 
 SDCOL = {'speed_flake': 'speed_flake_sd', 'Vm_err': 'Vm_sd',
          'drag_flake': 'drag_flake_sd', 'Mm_err': 'Mm_sd'}
-# the y axis names the quantity, MAPE (eq. 18) of each; the
+# the y axis names the quantity, MAPE (eq. 17) of each; the
 # mass-weighted fall speed is lower-case v_m as in the text
 YLAB = {'speed_flake': r'$\mathrm{MAPE}(v_t)$ (%)',
         'Vm_err': r'$\mathrm{MAPE}(v_m)$ (%)',
@@ -102,7 +102,7 @@ def draw_into(axes, t, panels, thresh, letters=('a', 'b'), fs=1.0):
             r_ = [t[(t.campaign == cc) & (t.law == law)] for cc, _ in CAMP]
             v = [float(q[col].iloc[0]) for q in r_]
             # bars are means over the 20 held-out splits; the spread is
-            # read but not drawn (it is in Table 3 and the captions)
+            # read but not drawn (it is in Table 4 and the captions)
             sd = [float(q[SDCOL[col]].iloc[0]) for q in r_]
             top = max(top, max(v)*1.07)
             ax.bar(x + (i - off)*pitch, v, w, color=c, zorder=3,

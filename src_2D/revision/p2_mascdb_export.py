@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-snowflake MASCDB values behind Fig. 6, Table 4 and Tables S11-S12.
+"""Per-snowflake MASCDB values behind Fig. 8, Table 6 and Tables 5 and S11.
 
 Writes two files, both keyed by MASCDB flake_id:
   mascdb_selection.csv       every flake that passes the measurement

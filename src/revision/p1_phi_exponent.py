@@ -3,10 +3,10 @@
 survives refitting the exponent per fold.
 
 The exponent 1.1513 came from the slot search on all 33 families, so
-frozen it has seen the test families, while a and b of eq. (1) are
+frozen it has seen the test families, while a and b of eq. (18) are
 refitted per fold. Here q is refitted per fold with a and b:
 
-    q = 1            fixed      eq. (1)
+    q = 1            fixed      eq. (18)
     q = 1.1513       fixed      the Table S3 row
     q fitted per fold           the same model, exponent refitted
 
@@ -37,7 +37,7 @@ OUT = os.path.join(P, 'results', 'revision_2026-10-27' + _TAG)
 
 
 def predict(d, q, a, b):
-    """(C_D, v) of eq. (1) with Phi^q in place of Phi in the scaffold."""
+    """(C_D, v) of eq. (18) with Phi^q in place of Phi in the scaffold."""
     T = d.sphericity.values**q
     cs, ct, newt, w, sl = S.parts(d, d.crosswise_sph.values, T)
     cs = (1 - w)*cs + w*sl
@@ -109,7 +109,7 @@ def main():
               ('q = 1.1513, frozen', EXP, False, 'family-mean'),
               ('q fitted per fold', None, True, 'family-mean'),
               ('q fitted, slot MSE loss', None, True, 'slot-mse'),
-              # eq. (1) under the same loss, so the slot-MSE row is
+              # eq. (18) under the same loss, so the slot-MSE row is
               # compared like for like
               ('q = 1, slot MSE loss', 1.0, False, 'slot-mse')]
     recs = []

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exchange of inputs between 3D and 2D in the forward model, by
-consistent groups and in both directions (Table S9).
+consistent groups and in both directions (Table S5).
 
 Swapping the four descriptors alone leaves five quantities on the 2D
 side: the area conversion factor (exactly 1 in 2D), the slender gate,
@@ -131,7 +131,7 @@ def forward(d, a, b, g3, drop_perp=False):
     ct = conv*np.sqrt(Dq)*3.0/phi**0.75
     newt = conv*0.42*10**(0.4*(-np.log10(phi))**0.2)/perp
     if drop_perp:
-        # ablation in the last row of Table S9: C_N without its
+        # ablation in the last row of Table S5: C_N without its
         # 1/Phi_perp,2 factor, i.e. without the projected-area dependence
         # that makes it a form drag
         newt = newt*perp
@@ -139,7 +139,7 @@ def forward(d, a, b, g3, drop_perp=False):
     if 'gate' in g3:
         # cs_theory_v2 returns the blended (1-w) cs_hs + w cs_sl;
         # recover cs_sl by dividing out w, as p1_hs.parts does, or the
-        # blend of eq. (11) below is applied twice
+        # blend of eq. (10) below is applied twice
         pr = 1.0/np.clip(d.flatness.values*d.elongation.values,
                          1e-4, None)
         w = (1.0/(1.0 + np.exp(-3.0*(np.log(pr) - np.log(10.0))))

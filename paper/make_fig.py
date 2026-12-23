@@ -1,4 +1,4 @@
-"""Fig. 1: (a) the scaffold of eq. (1) and its sphere limit, (b) the workflow.
+"""Fig. 1: (a) the scaffold of eq. (18) and its sphere limit, (b) the workflow.
 Writes paper/fig_workflow.pdf and .png.
 
     P1_TAG=<tag> python paper/make_fig.py
@@ -19,7 +19,7 @@ matplotlib.rcParams.update({'font.family':'STIXGeneral','mathtext.fontset':'stix
 C_TH='#E69F00'; C_SR='#0072B2'; C_FI='#B2182B'
 C_TH_D=PF.CLR['H-S']      # H-S blue, as in the other figures
 C_CG='#CC79A7'            # sphere curve; H-S has taken the blue
-# delta at a sphere for eq. (1): a^1 - b, from the run
+# delta at a sphere for eq. (18): a^1 - b, from the run
 _A,_B=p1_law.fn3()[1]; DSPH=float(_A)-float(_B)
 # p1_law reads the run named by P1_TAG; without it the panel would
 # silently draw another run's law, so fail here instead

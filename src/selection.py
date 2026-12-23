@@ -20,7 +20,7 @@ over a five-decade Reynolds grid must not exceed SPHERE_TOL, and by
 default the maximum above Re = 1e3 must not exceed SPHERE_TOL_NEWTON.
 
 Rule 3, choice. Among the admissible candidates, choose the minimum of
-n log(MSE) + k log(n) (eq. 16), with n the number of particles the expression
+n log(MSE) + k log(n) (eq. 15), with n the number of particles the expression
 was fitted on and k the PySR node count, summed over slots for a
 combination. Accuracy is aggregated one residual per shape family, so
 a large family cannot dominate.
@@ -194,7 +194,7 @@ def newton_max_on():
     On by default: the paper's condition is "no more than 10 % in median
     and 15 % above Re = 10^3", and all its numbers use it. With
     P1_SPHERE_NEWTON=0 only the median applies and the constants change
-    (held-out C_D error of eq. (1) 15.09 % instead of 15.32 %).
+    (held-out C_D error of eq. (18) 15.09 % instead of 15.32 %).
     """
     return os.environ.get('P1_SPHERE_NEWTON', '1') != '0'
 
@@ -277,7 +277,7 @@ def sphere_admissible(cd_at_sphere, re_grid, tol=SPHERE_TOL):
 def bic(mse, complexity, n):
     """Bayesian information criterion, n log(MSE) + k log(n).
 
-    Eq. (16). Needs no tolerance and no held-out data, so the same rule
+    Eq. (15). Needs no tolerance and no held-out data, so the same rule
     serves one front and a combination of fronts. `complexity` is the
     PySR node count, summed over slots for a combination.
 

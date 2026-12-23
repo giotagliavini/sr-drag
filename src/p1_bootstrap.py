@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Family bootstrap of the two fitted constants (a, b) of eq. (1) and of
-the correction factor 10^delta at CSF -> 0 and CSF -> 1 (Table S1).
+"""Family bootstrap of the two fitted constants (a, b) of eq. (18) and of
+the correction factor 10^delta at CSF -> 0 and CSF -> 1 (Table S4).
 
 The spread of the 20 search repetitions mixes search and fit
 variability; this isolates the fit. The estimator in p1_final.fit has

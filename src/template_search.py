@@ -252,7 +252,7 @@ def cd_hw10(d, Re):
 
 
 def invert(cd_fn, d, X):
-    """Re from C_D(Re) Re^2 = X (eq. 3), bisection in log10 Re."""
+    """Re from C_D(Re) Re^2 = X (eq. 2), bisection in log10 Re."""
     lo = np.full(len(d), -3.0)
     hi = np.full(len(d), 6.5)
     for _ in range(70):

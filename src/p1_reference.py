@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Score the published drag laws on each of the 20 held-out family sets,
-for the baseline rows of Table 2. None is refitted, so their spread
+for the baseline rows of Table 3. None is refitted, so their spread
 over the draws measures only how hard each draw is.
 
 Also scored: the C3 drag and C4 speed formulas of recipe_v1.py. They
 were fitted on TRAIL and Tatsii data, so their numbers there are
-in-sample; p1_tables.py keeps them out of Table 2.
+in-sample; p1_tables.py keeps them out of Table 3.
 
 Fall speed is the authors' own where they publish one, otherwise the
-root of C_D(Re) Re^2 = X (eq. 3), then v = Re nu/D. All models come
+root of C_D(Re) Re^2 = X (eq. 2), then v = Re nu/D. All models come
 from p1_models.py, shared with the figures.
 
 Writes results/p1/reference_scores.csv, one row per model and

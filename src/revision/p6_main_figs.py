@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Part 1 figures: Figs. 3, 4 and S1, and the parity grids of Figs. S2,
-S3, S5 and S6.
+"""Part 1 figures: Figs. 3, 4 and S1, and the parity grids of Figs. 5,
+6, S2 and S3.
 
 Every printed error is a mean over the 20 repetitions of the error on
 the held-out families, and every SR-3D point is the run's prediction
 averaged over the repetitions that held it out. Both come from
-p6_basis, which also feeds Table 2.
+p6_basis, which also feeds Table 3.
 
     python src/revision/p6_main_figs.py
 
 Writes results/p1_hs<TAG>/figures/
     fig04_correction.{pdf,png}            Fig. 3
     fig05_accuracy.{pdf,png}              Fig. 4
-    fig01_baseline_drag_parity.*          Fig. S2
-    fig02_baseline_speed_parity.*         Fig. S3
-    figS2_/figS3_..._parity_rest.*        Figs. S5, S6
+    fig01_baseline_drag_parity.*          Fig. 5
+    fig02_baseline_speed_parity.*         Fig. 6
+    figS2_/figS3_..._parity_rest.*        Figs. S2, S3
     figS1_design.*                        Fig. S1
 """
 import os
@@ -38,7 +38,7 @@ from p6_basis import basis, NAME, LONG, r2_log           # noqa: E402
 
 FIG = os.path.join(P, 'results', 'p1_hs' + _TAG, 'figures')
 REV = os.path.join(P, 'results', 'revision_2026-10-27' + _TAG)
-# formulations in the bars of Fig. 4; C-C appears only in Figs. S5-S6
+# formulations in the bars of Fig. 4; C-C appears only in Figs. S2-S3
 SHOWN = ['SR-3D', 'H-S', 'M-W', 'H-W']
 COL = {'SR-3D': G.CLR[G.OURS], 'H-S': G.CLR['H-S'], 'M-W': G.CLR['M-W'],
        'H-W': G.CLR['H-W'], 'C-C': G.CLR['C-C'], 'B-B': G.CLR['B-B'],
@@ -174,7 +174,7 @@ def fig4(B):
         sd = [B.mape(LONG[n], qty=q)[1] for n in SHOWN]
         vals[q] = list(zip(SHOWN, mu, sd))
         for i, n in enumerate(SHOWN):
-            # no error bars (the spreads are in Table 2); M-W, derived
+            # no error bars (the spreads are in Table 3); M-W, derived
             # from TRAIL data, is flagged in the caption
             ax.bar(x[i], mu[i], 0.66, color=COL[n], zorder=3)
             ax.text(x[i], mu[i] + max(mu)*0.035,
@@ -216,7 +216,7 @@ def fig4(B):
 
 
 def parity_grid(B, rows, qty, name):
-    """Parity grid by formulation and dataset (Figs. S2, S3, S5, S6).
+    """Parity grid by formulation and dataset (Figs. 5, 6, S2, S3).
 
     The printed MAPE is the held-out mean over repetitions; R^2 is on
     the points drawn, held-out predictions for SR-3D and the formula's

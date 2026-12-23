@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Published drag correlations, evaluated as the baselines of Table 2.
+"""Published drag correlations, evaluated as the baselines of Table 3.
 
 The measured C_D is referenced to the projected area, C_D = 2W/(rho_f u^2 A_p),
-with Re = u D_max/nu (eq. 2). Check: back-solving rho_f from the force balance
+with Re = u D_max/nu (eq. 1). Check: back-solving rho_f from the force balance
 gives ~1005 kg/m3 for the water runs (the d_eq convention would give ~1143),
 and Best_number == Cd*Re^2 exactly.
 

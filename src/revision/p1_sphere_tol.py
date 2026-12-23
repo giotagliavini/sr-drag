@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Sensitivity of the constants of eq. (1) and of the held-out error to
-the Newton-range tolerance of the sphere condition (iii) (Table S1).
+"""Sensitivity of the constants of eq. (18) and of the held-out error to
+the Newton-range tolerance of the sphere condition (iii) (Table S4).
 
 Condition (iii) bounds the median deviation from the sphere drag curve
 over 0.1 <= Re <= 1e4 (10 %, fixed here) and the maximum deviation above

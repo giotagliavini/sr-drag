@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Slot search of Table S3 at 1800 iterations: PySR searches for
 replacements of the H-S inputs Phi_perp and Phi in the scaffold, and
-the summary says whether any replacement beats them on BIC (eq. 16).
+the summary says whether any replacement beats them on BIC (eq. 15).
 
   rounds A-C (as p1_slot.main --rep all) -> front_gA, front_S, front_gC
   p1_slot.run_pass1b                     -> front_S_pubg (Phi_perp slot)
@@ -11,7 +11,7 @@ the summary says whether any replacement beats them on BIC (eq. 16).
 p1_slot.OUT is redirected to a folder of its own, so fronts at another
 budget are neither overwritten nor picked up by the front cache. The
 last step of p1_slot.main (selection over every (S, g) pair, about
-3.5 h) is skipped: no table reads it. PySR settings (Table S13) come
+3.5 h) is skipped: no table reads it. PySR settings (Table S2) come
 from symbolic_regression.make_pysr_model via p1_slot.fit_slot;
 vocabulary p1_slot.FULL (12 inputs); all 33 families, all Re. PySR is
 multithreaded, so a rerun gives different fronts.

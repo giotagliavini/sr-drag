@@ -1,4 +1,4 @@
-"""Fall speed from the Best number: solve C_D(Re) Re^2 = X for Re."""
+"""Terminal velocity from the Best number: solve C_D(Re) Re^2 = X for Re."""
 import numpy as np
 
 from . import correlation as C
@@ -7,14 +7,14 @@ G = 9.81
 
 
 def best_number(rho_s, rho_f, nu, V, D_max, A_p, g=G):
-    """Best number X of eq. (3); SI units throughout."""
+    """Best number X of eq. (2); SI units throughout."""
     return 2.0*abs(rho_s - rho_f)*g*V*D_max**2/(rho_f*nu**2*A_p)
 
 
 def reynolds(X, cd_of_re, lo=1e-4, hi=1e7, n=100):
     """Re at which cd_of_re(Re) * Re^2 = X.
 
-    C_D Re^2 increases with Re for eq. (1) (condition (ii)), so the
+    C_D Re^2 increases with Re for eq. (18) (condition (ii)), so the
     root is unique; bisection in log Re, vectorised over X.
     """
     X = np.asarray(X, float)

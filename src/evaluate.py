@@ -3,7 +3,7 @@
 sanity checks, used by template_search.py.
 
 An overall error can hide failure on one shape family, so evaluations are
-also broken down per particle type. MAPE (eq. 18) is the headline number.
+also broken down per particle type. MAPE (eq. 17) is the headline number.
 """
 
 import os

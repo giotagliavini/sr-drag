@@ -2,9 +2,9 @@
 """Held-out errors per repetition, formulation and dataset, in long form.
 
 The predictions are those of p1_heldout.build(), which also feeds
-Table 2 and the held-out parity figures; nothing else is refitted.
+Table 3 and the held-out parity figures; nothing else is refitted.
 Metrics on the held-out runs of one repetition:
-  mape_cd, mape_vt   eq. (18)
+  mape_cd, mape_vt   eq. (17)
   r2log_cd           R^2 of log10 C_D, as printed in the parity panels
   bias_vt, scatter_vt  exp(mean) - 1 and exp(sd) - 1 of ln(v_pred/v_obs)
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Two held-out checks for Table 2 and Table S3.
+"""Two held-out checks for Table 3 and Table S3.
 
 p1_17  median symmetric error |log10(pred/obs)| for every formulation
-       of Table 2, and whether it reorders the MAPE ranking.
+       of Table 3, and whether it reorders the MAPE ranking.
 p1_7b  the 18-node crosswise-sphericity replacement found by the slot
        search, its constants refitted on each training part, scored on
        the held-out families against the incumbent.
@@ -79,7 +79,7 @@ def p1_17(d, per_rep, names):
 def _fit(S_expr, train, p0, sphere_row=None):
     """Fit the free constants with one residual per family and the
     sphere barrier, as p1_final does. Without the barrier the 18-node
-    replacement can gain by leaving the sphere window that eq. (1)
+    replacement can gain by leaving the sphere window that eq. (18)
     respects."""
     fam = train.family.values
     uf = np.unique(fam)

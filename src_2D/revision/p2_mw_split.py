@@ -6,12 +6,12 @@ by d_A = 2 sqrt(A_cam/pi), and its area ratio A_r (projection normal to
 the flow) by the side-view A_r,2. main() runs the intermediate case:
 
   variant        diameter in Re_d, Be_d      area ratio
-  full 2D        d_A                         A_r,2   (as in Table 3)
+  full 2D        d_A                         A_r,2   (as in Table 4)
   mass d_eq      d_eq = (6V/pi)^(1/3)        A_r,2   (here)
   own 3D         d_eq                        A_r
 
 d_eq is built by p3_frame.py from the measured volume. Nothing is
-refitted; the protocol is that of Table 3 (Re_obs > 10, the same 20
+refitted; the protocol is that of Table 4 (Re_obs > 10, the same 20
 held-out family sets, the five columns as p2_campaign computes them).
 main() feeds no number in the paper; table_s4a_rows() writes the M-W
 rows of the supplementary Part 2 table.
@@ -48,7 +48,7 @@ def mw_with(d, length):
 
 
 def five(d, per, cd, v, camp):
-    """The five columns of Table 3, as p2_campaign computes them."""
+    """The five columns of Table 4, as p2_campaign computes them."""
     vo, co = d.v.values, d.Cd_obs.values
     w = d.d_eq.values**3                     # particle mass, up to rho_s
     cm = (d.campaign == camp).values
@@ -127,7 +127,7 @@ def table_s4a_rows():
     d_all, d, folds, a, b = load()
     per = preds(d, a, b, folds)
     # 3D area ratio per run, from columns of the Part 2 frame so the run
-    # set stays that of Table 3: crosswise_sph = (pi/4 d_eq^2)/A_p, so
+    # set stays that of Table 4: crosswise_sph = (pi/4 d_eq^2)/A_p, so
     # area_ratio = (d_eq/D)^2/crosswise_sph (equal to
     # pooled_frame.area_ratio to 1e-12)
     Ar3 = (d.d_eq.values/d.D.values)**2/d.crosswise_sph.values

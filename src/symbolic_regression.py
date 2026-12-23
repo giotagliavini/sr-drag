@@ -12,7 +12,7 @@ Conventions:
 - I_star is derived from the mesh inertia tensor, referenced to D_phys;
   the spreadsheet I* is kept as I_star_excel.
 - nu = v D/Re, inverting the Re definition the table was built with.
-- rho_f from the terminal force balance, eq. (2):
+- rho_f from the terminal force balance, eq. (1):
   (rho_s - rho_f) g V = 1/2 rho_f C_D v^2 A_p
   => rho_f = rho_s g V / (0.5 C_D v^2 A_p + g V).
 """
@@ -336,7 +336,7 @@ def run_residual(df, base_name, features=FEATURES_F1, mode='ratio',
 
 
 def run_formula2(df, features=FEATURES_F2, **pysr_kwargs):
-    """Unconstrained search for log10 X (Best number, eq. (3)).
+    """Unconstrained search for log10 X (Best number, eq. (2)).
 
     X spans about 6 decades; on the log the largest values do not dominate
     the loss. Fall speed follows by inverting Re(X).

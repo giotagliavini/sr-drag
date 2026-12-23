@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Print the Part 1 numbers quoted in the text that need no refit:
-held-out headline and baselines (Table 2), descriptor usage, form
+held-out headline and baselines (Table 3), descriptor usage, form
 frequency, alternative structures (Table S3), the sphere deviation of
-eq. (1) in 3D and 2D, the Phi^1.15 comparison, the unsteady
+eq. (18) in 3D and 2D, the Phi^1.15 comparison, the unsteady
 extensions, the CSF range and the gated particles.
 
 Reads the stored tables and selections; runs no search. Writes some of
@@ -169,7 +169,7 @@ def p1_6():
           f'{10**(a-b):.6f}  -> {10**(a-b):.2f}')
     print(f'10^delta at CSF -> 0                               : '
           f'{10**(1-b):.6f}  -> {10**(1-b):.2f}')
-    # 2D: the circular silhouette, Part 1 constants, scaffold of eq. (17)
+    # 2D: the circular silhouette, Part 1 constants, scaffold of eq. (16)
     try:
         import p3_slots as S
         d2 = pd.read_csv(os.path.join(P, 'results_2D_armB' + _TAG,

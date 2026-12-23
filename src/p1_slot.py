@@ -2,7 +2,7 @@
 """Slot search of Table S3: search the crosswise-sphericity input of the
 H-S scaffold as well as the Newton correction.
 
-Eq. (1) keeps Holzer-Sommerfeld's own shape inputs and corrects only the
+Eq. (18) keeps Holzer-Sommerfeld's own shape inputs and corrects only the
 Newton term:
 
     Cd = C_S(Phi,Phi_perp)/Re + C_T(Phi)/sqrt(Re)
@@ -248,7 +248,7 @@ def _front_exprs(front, cap):
 def _equal_treatment(Se, ge, Te, train, kap, feats, sphere_row):
     """Give a slot candidate the refit the winner gets (see p1_refit).
 
-    p1_final.fit refits the constants of eq. (1) under a barrier that
+    p1_final.fit refits the constants of eq. (18) under a barrier that
     holds delta(sphere) inside the admissible window; candidates are
     screened after the same refit.
 
@@ -316,8 +316,8 @@ def candidates(train, d, S_front, g_front, feats, cap=14, T_front=None):
     """Every (S, g) pair that passes admissibility, with its BIC MSE.
 
     Complexity is the sum of the two slot complexities, so a two-slot
-    law is charged for both and stays comparable with eq. (1) under the
-    same BIC (eq. 16).
+    law is charged for both and stays comparable with eq. (18) under the
+    same BIC (eq. 15).
     """
     fib = train[H.gate(train) > 0.5]
     ks = np.linspace(0.0, 1.0, 101)
@@ -524,7 +524,7 @@ def main():
     print()
     print(t[['subset', 'n', 'drag', 'speed']].to_string(index=False))
 
-    # eq. (1) on the same rows, for reference
+    # eq. (18) on the same rows, for reference
     import p1_final as F
     p = F.fit(train)
     print('\n  published one-slot law, same rows:')
@@ -539,9 +539,9 @@ if __name__ == '__main__':
     main()
 
 
-# Further modes: pass 1b (slot against the g of eq. 1) and pass 2 (Phi)
+# Further modes: pass 1b (slot against the g of eq. 18) and pass 2 (Phi)
 def v2_final_g(train):
-    """The Newton correction of eq. (1), delta = a^CSF + b with b < 0,
+    """The Newton correction of eq. (18), delta = a^CSF + b with b < 0,
     refitted on train and returned as a searchable expression with its
     complexity.
 
@@ -557,7 +557,7 @@ def v2_final_g(train):
 
 def g_pool(o, train, extra=()):
     """Every g candidate: round A's front, round C's if present, and
-    the g of eq. (1)."""
+    the g of eq. (18)."""
     fr = [pd.read_csv(os.path.join(o, f)) for f in
           ('front_gA.csv', 'front_gC.csv')
           if os.path.exists(os.path.join(o, f))]
@@ -570,7 +570,7 @@ def g_pool(o, train, extra=()):
 
 
 def run_pass1b(train, d, o, feats, iterations):
-    """Re-derive the slot target with the g of eq. (1) frozen, then
+    """Re-derive the slot target with the g of eq. (18) frozen, then
     search the slot again. Re-scoring the pass-1 front against a
     stronger g tests the candidates; only a new search tests the search.
     """
@@ -588,7 +588,7 @@ def run_pass1b(train, d, o, feats, iterations):
 
 def run_pass2(train, d, o, feats, iterations):
     """Free the sphericity slot, with Phi_perp held at the H-S value
-    (pass 1's verdict) and the g pool containing the g of eq. (1)."""
+    (pass 1's verdict) and the g pool containing the g of eq. (18)."""
     gp = g_pool(o, train)
     cands, _ = candidates(train, d,
                           pd.DataFrame(columns=['equation', 'complexity']),

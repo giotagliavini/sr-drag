@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Part 2 search on 2D-native inputs: the Part 1 scaffold with every
 input replaced by its silhouette counterpart (p3_frame.py), and the
-Newton correction g searched again (2D scaffold, eq. (17)).
+Newton correction g searched again (2D scaffold, eq. (16)).
 
   Cd_obs = (8/sqrt(Phi_perp_2) + 16/sqrt(Phi_2))/Re_dA
            + 3/(sqrt(Re_dA) Phi_2^0.75)
@@ -44,7 +44,7 @@ from p3_frame import VOCAB, VOCAB_TIER2, OUT
 
 
 def gate2(d):
-    """Slender gate w of eq. (13) on silhouette descriptors.
+    """Slender gate w of eq. (12) on silhouette descriptors.
 
     The literal transcription (flat2*elong2 and eps2) cannot tell a
     face-on plate from a fibre, since a horizontal camera sees both as a
@@ -73,7 +73,7 @@ def parts(d):
     ct = np.sqrt(Dq)*3.0/phi**0.75
     newt = 0.42*10**(0.4*(-np.log10(phi))**0.2)/perp
     w = gate2(d)
-    # slender-body limit of eq. (11), with the 2D area ratio
+    # slender-body limit of eq. (10), with the 2D area ratio
     p_ = 1.0/np.clip(d['flat2'].values*d['elong2'].values, 1e-4, None)
     cs_sl = 32.0/(np.clip(d['Ar2'].values, 1e-4, None)
                   * (np.log(2.0*p_) + 0.146))

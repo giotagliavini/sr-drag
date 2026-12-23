@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Part 2 errors on broadside against tilted silhouettes (Table S8), and
+"""Part 2 errors on broadside against tilted silhouettes (Table S6), and
 TRAIL split by habit, written as D_tilt_vs_broadside.csv and
 B6_habit_table.csv.
 
@@ -140,7 +140,7 @@ def main():
 
     # habit split: the two TRAIL groups and all of TRAIL, both views.
     # The all-TRAIL rows are in the table too (broadside repeats
-    # Table 3, tilted is the inclination test)
+    # Table 4, tilted is the inclination test)
     h = t[t.group.str.startswith('TRAIL')
           & t.law.isin([SR2D, HW])].copy()
     h['group'] = h.group.where(h.group != 'TRAIL', 'all TRAIL')

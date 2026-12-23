@@ -5,9 +5,9 @@ Writes results/p1_hs<TAG>/figures/*.png and .pdf; no search, no randomness.
 
     P1_TAG=<tag> python src/p1_figures.py
 
-  fig01_baseline_drag_parity   Fig. S2, drag parity of the four best
+  fig01_baseline_drag_parity   Fig. 5, drag parity of the four best
                                published formulations
-  fig02_baseline_speed_parity  Fig. S3, the same for fall speed
+  fig02_baseline_speed_parity  Fig. 6, the same for fall speed
   fig03_dataset                pooled data and where those laws sit
   fig04_repetitions            held-out error of the 20 draws
   fig05_correction             Fig. 3, what the data ask of the pressure
@@ -17,7 +17,7 @@ Writes results/p1_hs<TAG>/figures/*.png and .pdf; no search, no randomness.
   fig09_slender                what the slender-body limit buys
   fig10_headline_comparison    held-out bars alone
   figS1_baseline_parity_rest   parity of the remaining formulations
-                               (Figs. S5-S6; also drawn as separate grids)
+                               (Figs. S2-S3; also drawn as separate grids)
   figS3_design                 Fig. S1, the 80/20-over-families design
   figS4_structures             candidate forms on identical data
   figS4_constraints            gate, sphere limit, slender term, repetitions
@@ -151,7 +151,7 @@ def stats(meas, pred):
     e = 100*np.abs(p_[ok]/m[ok] - 1)
     lm, lp = np.log10(m[ok]), np.log10(p_[ok])
     r2 = 1 - np.sum((lm - lp)**2)/np.sum((lm - lm.mean())**2)
-    # e is 100|pred/meas - 1| per run, so its mean is the MAPE, eq. (18)
+    # e is 100|pred/meas - 1| per run, so its mean is the MAPE, eq. (17)
     return (f'MAPE {e.mean():.1f}%\n'
             r'$R^2_{\log}$ = ' f'{r2:.2f}')
 
@@ -380,7 +380,7 @@ def _parity_into(ax, d, p, fin, letters=('(a)', '(b)')):
 
     In-sample: the constants are fitted on all families and the MAPE and
     R^2 are over all runs. The held-out error is in panels (a, b) and
-    Table 2, not here. `fin` is unused.
+    Table 3, not here. `fin` is unused.
     """
     cd, v = F.drag(d, p), F.speed(d, p)
     for a, (meas, pred, lims, (xl, yl)) in zip(ax, [
@@ -483,7 +483,7 @@ def _slender_into(ax, d, p):
     masks = [((d.family == f).values & gated) for f in fams] + [gated]
     x = np.arange(len(labs))
     # coloured as formulations: the H-S viscous term against the blend
-    # with the slender-body limit of eq. (11) that SR-3D uses
+    # with the slender-body limit of eq. (10) that SR-3D uses
     ax.bar(x - .21, [err(0.0, m) for m in masks], .42,
            color=CLR['H-S'], zorder=3,
            label=r'H-S viscous term, $\kappa=0$')
@@ -595,7 +595,7 @@ def figS5(d, p):
 
 
 def _sphere_into(ax0, d, p):
-    """Eq. (1) at sphere descriptors against the Clift-Gauvin curve."""
+    """Eq. (18) at sphere descriptors against the Clift-Gauvin curve."""
     R = np.logspace(-1, 4, 200)
     sp = sel.sphere_row(d[d.family.str.endswith(':sphere')])
     got = np.array([float(F.drag(sp, p, Re=np.array([r]))[0])
@@ -622,7 +622,7 @@ def _gate_into(fig, ax1, d):
     sc = ax1.scatter(ar, rat, c=ww, s=70, cmap='viridis', vmin=0,
                        vmax=1, lw=0, zorder=3)
     cb = fig.colorbar(sc, ax=ax1)
-    # symbols only: w is eq. (13), p is in Table S2
+    # symbols only: w is eq. (12), p is in Table 2
     cb.set_label(r'$w$')
     ax1.axhline(1, color='0.25', lw=1.8, ls=':',
                   label='$C_S=C_S^{\\,\\mathrm{H‐S}}$')
@@ -697,7 +697,7 @@ def _headline_table():
 
 def fig10(_table_only=False):
     """Mean held-out C_D and v_t error of SR-3D and the published laws on
-    the same 20 held-out family sets (Table 2), read from the stored
+    the same 20 held-out family sets (Table 3), read from the stored
     tables. Returns the table, tick labels and positions.
 
     M-W is hatched: it was derived from the TRAIL campaign

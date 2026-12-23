@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compare candidate Newton-correction structures on identical data
-(alternatives to eq. (1), Table S3).
+(alternatives to eq. (18), Table S3).
 
 The 20 repetitions cannot be compared with each other, since each is scored
 on a different held-out set. Here every structure has its constants refitted
@@ -51,7 +51,7 @@ STRUCT = {
         (lambda p, d: np.log(np.clip(d.I_star_stl.values
                                      + np.abs(p[0])**d.CSF.values,
                                      1e-9, None)), [0.82]),
-    # the correction of eq. (1), taken from p1_law so this row always
+    # the correction of eq. (18), taken from p1_law so this row always
     # matches the selected law
     REPORTED_LABEL:
         (p1_law.fn3()[0], list(p1_law.fn3()[1])),
@@ -85,8 +85,8 @@ def fit(fn, p0, train, kappa=1.0, sphere_row=None):
     """Refit the structure's constants on this training half.
 
     One residual per shape family plus the sphere-window barrier, the
-    same fit p1_final.fit gives eq. (1). Without the barrier an
-    alternative can buy accuracy with a sphere limit eq. (1) may not
+    same fit p1_final.fit gives eq. (18). Without the barrier an
+    alternative can buy accuracy with a sphere limit eq. (18) may not
     cross (two then appear better by 0.1-0.3 points).
     """
     cs_hs, ct, newt, w, sl = H.parts(train)
@@ -97,7 +97,7 @@ def fit(fn, p0, train, kappa=1.0, sphere_row=None):
     uf = np.unique(fam)
     lo, hi = sel.sphere_window()
     # Constrained by default, so callers that pass no sphere row (e.g.
-    # p1_heldout for Table 2) get the same fit as the rest. Pass
+    # p1_heldout for Table 3) get the same fit as the rest. Pass
     # sphere_row=False for an unconstrained fit.
     if sphere_row is None:
         sphere_row = sphere_row_cached()

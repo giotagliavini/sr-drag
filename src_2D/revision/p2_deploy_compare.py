@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Mass-size relations retrieved from the same 95450 deployable MASCDB
 flakes with SR-2D, the bare 2D scaffold and Heymsfield-Westbrook, each
-compared with the weighed DEID relation of Rees et al. (2021) (Table 4,
-Table S12).
+compared with the weighed DEID relation of Rees et al. (2021) (Table 6,
+Table S11).
 
 Rees et al. give m against D_eff, the area-equivalent diameter of the
 largest cross-section; it is mapped onto d_max with their D_max =

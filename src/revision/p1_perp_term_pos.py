@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Alternative to eq. (1) with a Phi_perp term constrained to c >= 0
+"""Alternative to eq. (18) with a Phi_perp term constrained to c >= 0
 (Table S3):
 
     delta = a^CSF - b + c (1 - Phi_perp),   c = s^2 >= 0

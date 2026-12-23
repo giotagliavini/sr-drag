@@ -17,7 +17,7 @@ results/p1_hs/paper_tables/; nothing is recomputed.
                         best structure - the form-choice argument
   form_frequency.csv    how often each structural form was selected
   reference_scores.csv  the published drag laws on the same 20
-                        held-out sets, none refitted (Table 2). The
+                        held-out sets, none refitted (Table 3). The
                         'v1 ' rows of results/p1/reference_scores.csv
                         are dropped: they were fitted on TRAIL and
                         Tatsii data, so they are not independent

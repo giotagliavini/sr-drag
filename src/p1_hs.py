@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Part 1 search for the shape correction of eq. (1), one repetition of
+"""Part 1 search for the shape correction of eq. (18), one repetition of
 the family hold-out at a time, and its cross-validated summary (Fig. 4,
-Table 2).
+Table 3).
 
     python src/p1_hs.py --rep K          K = 0..19, one hold-out fold
     python src/p1_hs.py --rep all        the published formula
@@ -9,11 +9,11 @@ Table 2).
 
 The default, 1800 iterations, is the budget of the paper's searches.
 
-Scaffold: Holzer-Sommerfeld, eq. (10), with C_S and C_T unfitted and
-only the pressure term corrected by 10^g(shape), eq. (1). A filament's
+Scaffold: Holzer-Sommerfeld, eq. (9), with C_S and C_T unfitted and
+only the pressure term corrected by 10^g(shape), eq. (18). A filament's
 drag is mostly viscous, so the slender-body limit enters C_S as a blend,
-eq. (11), C_S -> (1 - kappa w) C_S_HS + kappa w C_S_slender, with w the
-slenderness gate of eq. (13) (0 for compact particles, near 1 for
+eq. (10), C_S -> (1 - kappa w) C_S_HS + kappa w C_S_slender, with w the
+slenderness gate of eq. (12) (0 for compact particles, near 1 for
 fibres) and kappa one constant per fold. Every fold thus has the exact
 Stokes limit, a constant Newton plateau and a monotone Cd Re^2, so the
 folds test the shape function alone.
@@ -276,8 +276,8 @@ def main():
     os.makedirs(o, exist_ok=True)
 
     cs_hs, ct, newt, w, sl = parts(train)
-    # Search target, eq. (14). With P1_TARGET=blended (the paper's, and
-    # the default) it is formed on the kappa = 1 blend of eq. (11), not
+    # Search target, eq. (13). With P1_TARGET=blended (the paper's, and
+    # the default) it is formed on the kappa = 1 blend of eq. (10), not
     # on the H-S viscous term alone, which is up to 2.4x too small on
     # fibres. The share and the mask use the same base.
     _tgt = os.environ.get('P1_TARGET', 'blended')
@@ -295,7 +295,7 @@ def main():
     # Two units. The resampling unit is the family: particles of one
     # family are near duplicates (median descriptor distance 0.3-0.6
     # against 3.48 for a random pair), so folds split on families. The
-    # likelihood unit of the BIC, eq. (16), is the particle: each is a
+    # likelihood unit of the BIC, eq. (15), is the particle: each is a
     # distinct point in descriptor space, while the runs of one particle
     # are replicates for g, which never sees Re. Counting families
     # (n = 25) drives BIC to a constant g.

@@ -7,7 +7,7 @@ Whole dataset: every candidate is refitted on all Re > 10 runs with
 the circle barrier (p1_refit.refit, target Cd_obs, window from
 selection.sphere_window on the 40-point grid), checked against
 condition (iii) at tol 0.10 (with the Newton-regime maximum, on by
-default), and scored by MAPE and BIC (eq. 16; per-particle residual,
+default), and scored by MAPE and BIC (eq. 15; per-particle residual,
 n = particles).
 
 Per repetition: the same refit and admissibility check on the training

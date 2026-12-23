@@ -2,7 +2,7 @@
 """Four formulas of an earlier calibration, each the minimum-BIC
 candidate with
 C_D Re^2 increasing in Re (src/selection.py). p1_reference.py scores
-C3 and C4 next to the published laws; eq. (1) does not use them.
+C3 and C4 next to the published laws; eq. (18) does not use them.
 
 Constants are hard-coded so the file never depends on search outputs.
 Conventions: C_D on the projected area A_p, Re on the maximum

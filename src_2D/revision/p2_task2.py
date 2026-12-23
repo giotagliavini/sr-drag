@@ -9,7 +9,7 @@ mass-size exponent, and how much of the SR-2D minus H-W gap it explains.
        trend.
   2.3  Reynolds overlap of each laboratory campaign and MASCDB class.
   2.4  Field exponent per MASCDB class and law, OLS with a bootstrap
-       over flakes (feeds Table S11 through p2_deploy_final).
+       over flakes (feeds Table 5 through p2_deploy_final).
   2.5  Field exponents corrected by the laboratory slope.
   2.6  The remaining gap, and a joint residual model in ln Re and
        ln A_r,2.

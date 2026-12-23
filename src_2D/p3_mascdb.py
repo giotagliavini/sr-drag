@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Apply SR-2D, eq. (1) with silhouette inputs and nothing refitted, to the
-MASCDB field flakes. load() and law() serve the field scripts (Fig. 6,
-Table 4); main() writes a deployment summary.
+"""Apply SR-2D, eq. (18) with silhouette inputs and nothing refitted, to the
+MASCDB field flakes. load() and law() serve the field scripts (Fig. 8,
+Table 6); main() writes a deployment summary.
 
     Cd = (8/sqrt(Pp) + 16/sqrt(Ph))/Re_dA
        + 3/(sqrt(Re_dA) Ph^0.75)
@@ -63,7 +63,7 @@ G = 9.81
 RE_MIN = 10.0
 PX = 33e-6                               # MASC pixel pitch [m]
 DMAX_MIN_PX = 35                         # validity: >= 1.2 mm
-# Constants of eq. (1), never refitted; read from final.json rather than
+# Constants of eq. (18), never refitted; read from final.json rather than
 # retyped so they cannot drift from the fitted law.
 with open(os.path.join(P, 'results', 'p1_hs' + _TAG, 'final.json')) as _f:
     _p1 = json.load(_f)

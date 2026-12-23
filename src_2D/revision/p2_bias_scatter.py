@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Splits the held-out Part 2 error of each law into bias and scatter, per
 campaign, to show why the laws reorder between a single particle and a
-population (Table S8).
+population (Table S6).
 
 On the log ratio, ln(pred/obs) = mu + eps with sd(eps) = s. Averaging
 over N particles divides s by sqrt(N) and leaves mu, so a law whose

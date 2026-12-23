@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The selected shape correction delta of eq. (1), read from the
+"""The selected shape correction delta of eq. (18), read from the
 final.json of the run that selected it, so that every script, Part 2
 and the field deployment included, uses the reported law rather than a
 retyped form.

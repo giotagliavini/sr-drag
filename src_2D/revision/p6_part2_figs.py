@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Part 2 figures: Fig. 5 (laboratory: cost of the silhouettes per family
-against psi, and the formulation comparison) and Fig. 6 (field:
+"""Part 2 figures: Fig. 7 (laboratory: cost of the silhouettes per family
+against psi, and the formulation comparison) and Fig. 8 (field:
 effective density and the mass-size exponent against published values).
-Also writes the field mass ratios of Table S12.
+Also writes the field mass ratios of Table S11.
 
     python src_2D/revision/p6_part2_figs.py
 
-Writes paper/figures<TAG>/fig07_part2_lab.pdf (Fig. 5) and
-fig08_field.pdf (Fig. 6), and in results/revision_2026-10-27<TAG>/
+Writes paper/figures<TAG>/fig07_part2_lab.pdf (Fig. 7) and
+fig08_field.pdf (Fig. 8), and in results/revision_2026-10-27<TAG>/
 D3_family_cost_psi.csv, D9*_field_mass_ratio_*.csv and
 D10_field_exponents.csv.
 """
@@ -54,7 +54,7 @@ COL = {'SR-2D': PF.CLR[PF.OURS], 'scaffold': PF.CLR['H-S'],
 # the project palette (p1_figures.CAMP), not matplotlib's
 DCOL = {'TRAIL': '#0072B2', 'Kobschall': '#E69F00',
         'Tatsii': '#009E73'}
-# families labelled in Fig. 5a
+# families labelled in Fig. 7a
 LABEL_ME = ['Ag', 'CR', 'MR', 'CC', 'CCP_a', 'R', 'D1', 'CD', 'HC',
             'Wang_S', 'Wang_BBP', 'Agg3-5', 'Agg6-10', 'Agg15-30',
             'cyl', 'semi', 'quarter']
@@ -147,7 +147,7 @@ def place_labels(fig, ax, pts, names, sizes, fontsize=19,
 
 def d3_family_cost():
     """Per family: psi, runs and the cost of the silhouettes in v_t
-    (2D error minus 3D error), for Fig. 5a.
+    (2D error minus 3D error), for Fig. 7a.
 
     Mean and standard deviation are over the paired per-repetition
     differences, using the repetitions that hold the family out with at
@@ -199,7 +199,7 @@ def d3_family_cost():
 
 
 def fig7(t3):
-    """Fig. 5 (fig07_part2_lab): Part 2 in the laboratory."""
+    """Fig. 7 (fig07_part2_lab): Part 2 in the laboratory."""
     import p2_fig_campaign as CMP
     camp = pd.read_csv(os.path.join(OUT, 'P2_campaign_full.csv'))
     fig = plt.figure(figsize=(16.2, 14.6))
@@ -275,7 +275,7 @@ def fig7(t3):
 # Rows 4-6 of the exponent panel: published aggregate relations.
 # Rees: their aggregate exponent converted to d_max, 2.170/1.06 = 2.047;
 # the all-particle value (2.423) is another population and is only in
-# Table 4. Locatelli and Hobbs (1974) is the same particle class, with
+# Table 6. Locatelli and Hobbs (1974) is the same particle class, with
 # D the maximum dimension (closer to our d_max than Rees's D_eff), and
 # Rees et al. compare their exponent with it; with it the panel shows
 # that the two measured references differ about as much as SR-2D and
@@ -290,12 +290,12 @@ OURS_ROWS = [('SR-2D', 'SR-2D', COL['SR-2D']),
 
 
 def _exponent_panel(ax):
-    """Fig. 6b: the mass-size exponent against published values.
+    """Fig. 8b: the mass-size exponent against published values.
 
     Per row, a filled circle for the OLS exponent on all 95450 flakes and
     an open circle for the aggregate class, each with a whisker to the
     class-medians estimate. Values are read from P2_deploy_table.csv,
-    the source of Table 4.
+    the source of Table 6.
     """
     tab = pd.read_csv(os.path.join(OUT, 'P2_deploy_table.csv'))
     rows, export = [], []
@@ -391,7 +391,7 @@ def _exponent_panel(ax):
 
 
 def fig8():
-    """Fig. 6 (fig08_field): Part 2 in the field. Returns the numbers
+    """Fig. 8 (fig08_field): Part 2 in the field. Returns the numbers
     the caption quotes."""
     d = MD.load(require_mass=False)
     msk, mass = None, {}
@@ -441,7 +441,7 @@ def fig8():
                  framealpha=0.95, edgecolor='0.55')
 
     # mass ratios to SR-2D per size class, not plotted; D9 and D9b feed
-    # Table S12. The ratio must equal C_D,law / C_D,SR-2D; checked.
+    # Table S11. The ratio must equal C_D,law / C_D,SR-2D; checked.
     cls = d.snowflake_class_name.values[msk]
     r_hw = mass['H-W']/mass['SR-2D']
     r_hs = mass['scaffold']/mass['SR-2D']

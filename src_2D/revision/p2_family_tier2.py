@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Part 2 held-out error per family beside the 3D law on the same folds
-(Table S6), and whether adding the across-camera spreads (tier 2) to
+(Table S7), and whether adding the across-camera spreads (tier 2) to
 the 2D search vocabulary lowers the error.
 
 The tier-2 part reads the fronts of p3_slots.py, run with and without
@@ -70,7 +70,7 @@ def main():
             n += 1
         if not dr:
             continue
-        # the same folds in 3D, eq. (1) refitted on each training part
+        # the same folds in 3D, eq. (18) refitted on each training part
         d3r, s3r = [], []
         for r_ in sorted(folds.rep.unique()):
             te = set(folds[(folds.rep == r_) & (folds.split == 'test')].group)

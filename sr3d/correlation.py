@@ -1,7 +1,7 @@
-"""Drag coefficient of SR-3D, eq. (1), and of its silhouette form SR-2D.
+"""Drag coefficient of SR-3D, eq. (18), and of its silhouette form SR-2D.
 
 C_D is referenced to the projected area A_p and Re to the maximum
-dimension D_max (eq. 2). All functions take numpy arrays or scalars.
+dimension D_max (eq. 1). All functions take numpy arrays or scalars.
 """
 import numpy as np
 
@@ -15,7 +15,7 @@ def _sigmoid(x):
 
 
 def w(p, eps, d_spread=None):
-    """Slender-body weight, eq. (13).
+    """Slender-body weight, eq. (12).
 
     p: aspect ratio L/S of the bounding box. eps: shape porosity 1 - A_r.
     d_spread: d_max/d_min over the three camera views; pass it for SR-2D
@@ -29,12 +29,12 @@ def w(p, eps, d_spread=None):
 
 
 def delta(CSF, a=A, b=B):
-    """Correction of the pressure coefficient, eq. (1)."""
+    """Correction of the pressure coefficient, eq. (18)."""
     return a**np.asarray(CSF, float) - b
 
 
 def coefficients(Phi, Phi_perp, CSF, p, eps, a=A, b=B, kappa=KAPPA):
-    """C_S, C_T and C_N of eqs. (11)-(12), with the correction applied.
+    """C_S, C_T and C_N of eqs. (10)-(11), with the correction applied.
 
     Phi: sphericity. Phi_perp: crosswise sphericity. CSF: Corey shape
     factor. p: L/S. eps: shape porosity.
@@ -55,14 +55,14 @@ def coefficients(Phi, Phi_perp, CSF, p, eps, a=A, b=B, kappa=KAPPA):
 
 
 def cd(Re, Phi, Phi_perp, CSF, p, eps, a=A, b=B, kappa=KAPPA):
-    """Drag coefficient of eq. (1) at Reynolds number Re."""
+    """Drag coefficient of eq. (18) at Reynolds number Re."""
     cs, ct, cn = coefficients(Phi, Phi_perp, CSF, p, eps, a, b, kappa)
     Re = np.asarray(Re, float)
     return cs/Re + ct/np.sqrt(Re) + cn
 
 
 def silhouette_descriptors(A_mean, P_mean, d_max, d_min, d_mean, alpha):
-    """2D descriptors of eq. (4) from three camera views.
+    """2D descriptors of eq. (3) from three camera views.
 
     A_mean, P_mean: silhouette area (m^2) and outer perimeter (m),
     averaged over the cameras. d_max, d_min, d_mean: largest, smallest
@@ -80,7 +80,7 @@ def silhouette_descriptors(A_mean, P_mean, d_max, d_min, d_mean, alpha):
 
 def cd_2d(Re, Phi2, Phi_perp2, CSF2, p2, eps2, d_spread, a=A, b=B,
           kappa=KAPPA):
-    """SR-2D: eq. (1) on silhouette inputs, with the scaffold of eq. (17).
+    """SR-2D: eq. (18) on silhouette inputs, with the scaffold of eq. (16).
 
     C_D is referenced to the mean silhouette area and Re to d_max. The
     constants are those of SR-3D, not refitted.

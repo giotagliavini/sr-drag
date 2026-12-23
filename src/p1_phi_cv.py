@@ -36,7 +36,7 @@ EXPONENT = np.log(10.0)/2.0            # 1.1513, from log(sqrt(Phi))
 
 
 def drag(d, p, T, Re=None):
-    """Drag from eq. (1) with the scaffold's sphericity input replaced by T."""
+    """Drag from eq. (18) with the scaffold's sphericity input replaced by T."""
     g = p1_law.eval_params(p, d)
     return S.assemble(d, d.crosswise_sph.values, g, 1.0, Re=Re, T=T)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Score eq. (1) and the fibre-specific models on the 131 fibre runs of
+"""Score eq. (18) and the fibre-specific models on the 131 fibre runs of
 Tatsii et al., split into straight and curved, in drag and in speed
-(MAPE, eq. 18).
+(MAPE, eq. 17).
 
 Models
   this work          the law of Part 1, unchanged

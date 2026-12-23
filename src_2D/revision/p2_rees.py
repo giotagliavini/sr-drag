@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Diameter at which the Rees et al. (2021) mass-size curve is compared
-with the field retrieval (Table S12).
+with the field retrieval (Table S11).
 
 Rees et al. fit m = 0.018 D_eff^2.52 (mg, mm), D_eff being the
 area-equivalent diameter of the largest cross-section on the hot plate,

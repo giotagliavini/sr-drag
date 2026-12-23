@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Routed two-branch C_D correlation from the exploratory stage of the
-project, not eq. (1). template_search.py imports it as a reference.
+project, not eq. (18). template_search.py imports it as a reference.
 
   route to C when convex_hull_ratio < 0.4 and I_ratio_ac < 0.75
                   and crosswise_sph (face-on) > 0.45

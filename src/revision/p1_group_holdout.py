@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Withhold a whole dataset or habit class, refit a and b of eq. (1) on
-the rest, and score the withheld runs (Table S4).
+"""Withhold a whole dataset or habit class, refit a and b of eq. (18) on
+the rest, and score the withheld runs (Table S8).
 
 Family hold-out leaves near-identical siblings in training (Wang_S / S,
 Wang_BBP / BBP, the phase-field families, the three Kobschall
-aggregates); withholding a group removes them. The structure of eq. (1)
+aggregates); withholding a group removes them. The structure of eq. (18)
 is kept and only (a, b) are refitted, with p1_final.fit, the same fit
 as for the reported constants: one residual per family, kappa = 1, and
 the condition-(iii) barrier on delta at the sphere.

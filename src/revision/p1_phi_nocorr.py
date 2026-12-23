@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Can a steeper sphericity, Phi^1.15 in the scaffold, replace the correction
-of eq. (1)? Checks the "Phi^1.15 in the scaffold" row of Table S3, which keeps
+of eq. (18)? Checks the "Phi^1.15 in the scaffold" row of Table S3, which keeps
 delta = a^CSF + b and changes only the sphericity slot.
 
 Four combinations, all held out on the same 20 family folds, with
@@ -8,7 +8,7 @@ whatever constants each needs refitted on the training families:
 
     Phi,       delta = 0          Holzer-Sommerfeld as published
     Phi^1.15,  delta = 0          a steeper sphericity, no correction
-    Phi,       delta = a^CSF + b  eq. (1)
+    Phi,       delta = a^CSF + b  eq. (18)
     Phi^1.15,  delta = a^CSF + b  the Table S3 row
 
 If the second stays near the first, the correction does the work; if it
@@ -59,7 +59,7 @@ def fit_ab(train, T, sphere_row=None):
     under the sphere condition.
 
     The barrier is the one p1_final.fit applies, so the Phi row
-    reproduces the eq. (1) number of Table 2.
+    reproduces the eq. (18) number of Table 3.
     """
     fam = train.family.values
     uf = np.unique(fam)

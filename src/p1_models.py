@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Every drag law of Table 2 evaluated on the pooled frame.
+"""Every drag law of Table 3 evaluated on the pooled frame.
 
-SR-3D (eq. 1) and the published laws, all returned in the experimental
+SR-3D (eq. 18) and the published laws, all returned in the experimental
 convention (C_D on the projected area, Re on D_max) so they compare row by
 row. p1_perfamily.py, p1_reference.py and p1_figures.py import this module,
 so figures and tables share one evaluation.
@@ -41,7 +41,7 @@ P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _TAG = os.environ.get('P1_TAG', '')
 G = 9.81
 
-# SR-3D, eq. (1), in the paper.
+# SR-3D, eq. (18), in the paper.
 NAME = 'SR-HS'
 # Freed-Newton variant: same scaffold, but the pressure term is built
 # from a sphere anchor instead of correcting H-S's own factor.

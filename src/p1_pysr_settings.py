@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PySR settings of all searches (Table S13), read from the model PySR
+"""PySR settings of all searches (Table S2), read from the model PySR
 actually builds, since its defaults change between versions (tournament
 n = 10, p = 0.86 in older releases; n = 15, p = 0.982 in 1.5.10).
 

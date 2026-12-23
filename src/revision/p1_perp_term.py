@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""An added Phi_perp term in the correction of eq. (1), a row of Table S3:
+"""An added Phi_perp term in the correction of eq. (18), a row of Table S3:
 
     delta = a^CSF - b + c (1 - Phi_perp)
 
 At a sphere CSF = Phi_perp = 1, so delta at the sphere is a - b as for
-eq. (1) and the sphere condition acts on a - b unchanged.
+eq. (18) and the sphere condition acts on a - b unchanged.
 
 Part A fits with p1_final.fit itself, its template and feature list swapped
-in memory, so objective, barrier, window and optimiser are those of eq. (1).
+in memory, so objective, barrier, window and optimiser are those of eq. (18).
 Reports 20 repetitions held out on the test families, the split by dataset,
 the Köbschall offset at matched CSF, the range of delta on the training data
-and on MASCDB, and the BIC (eq. 16).
+and on MASCDB, and the BIC (eq. 15).
 
 Part B transfers the law to silhouettes through p2_closure.forward (the
-3D/2D input exchange, Table S9) with the Part A all-family constants, no
+3D/2D input exchange, Table S5) with the Part A all-family constants, no
 refit. Rows: all inputs 2D (as SR-2D), and the 3D law with the correction
-inputs from 2D (both, CSF only, Phi_perp only). The eq. (1) rows go through
+inputs from 2D (both, CSF only, Phi_perp only). The eq. (18) rows go through
 the same path as a check.
 
     P1_TAG=_v5 python src/revision/p1_perp_term.py
@@ -47,7 +47,7 @@ T18 = (F.G_TEMPLATE, list(F.G_FEATS), tuple(F.P0))
 TNEW = (F.G_TEMPLATE + ' + (@2#)*(1 - crosswise_sph)',
         sorted(set(F.G_FEATS) | {'CSF', 'crosswise_sph'}),
         tuple(F.P0) + (0.0,))
-K18 = 5                     # PySR complexity of the eq. (1) correction
+K18 = 5                     # PySR complexity of the eq. (18) correction
 KNEW = K18 + 6              # + ( * c ( - 1 Phi_perp ) ): six more nodes
 
 
