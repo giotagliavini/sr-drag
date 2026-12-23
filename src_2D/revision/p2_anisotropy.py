@@ -23,9 +23,7 @@ field it has an exponent deficit. A constant bias cannot produce an
 exponent deficit, so the link must be a size trend in the laboratory
 residual. Regressing ln(Cd_pred/Cd_obs) on ln d_max gives a slope
 beta; since the retrieved mass is proportional to Cd_pred, the
-fitted field exponent should be b_true + beta. The difference
-between two laws' beta should therefore equal the difference
-between their field exponents (Table 6), 2.052 - 1.794 = 0.258.
+fitted field exponent should be b_true + beta. 
 
     python src_2D/revision/p2_anisotropy.py
 
