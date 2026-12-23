@@ -55,7 +55,6 @@ pytest tests
 Only PySR needs Julia: its first import installs Julia and SymbolicRegression.jl 1.11.3. Two more packages, `manifold3d==3.5.2` and `openpyxl==3.1.5`, are needed only by `src/shape_descriptors.py` and by the spreadsheet reader of `src/symbolic_regression.py`, which `run_all.sh` does not run.
 
 - No search is repeated: the scripts reuse the deposited fronts, and the selection, refits, scoring, tables and figures that follow are deterministic. The rebuilt values match the deposited ones to every printed digit.
-- A run overwrites the few deposited result files in place. `git status` shows any change and `git checkout -- .` restores them; everything else the run writes is in `.gitignore`.
 - The field retrieval needs MASCDB (Grazioli et al. 2022, doi:10.5281/zenodo.8083133, v1.1). Put `MASCdb_cam0.parquet`, `MASCdb_cam1.parquet`, `MASCdb_cam2.parquet` and `MASCdb_triplet.parquet` in `MASCDB/`. Without them, `run_all.sh` skips that step and keeps the deposited field results.
 
 ## Repeat a search
