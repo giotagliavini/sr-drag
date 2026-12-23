@@ -139,7 +139,7 @@ def main():
     print(tt.to_string(index=False, float_format=lambda x: f'{x:8.3f}'))
     tt.to_csv(os.path.join(OUT, 'P2_size_trend.csv'), index=False)
     print('\nthe prediction to check: beta(SR-2D) - beta(H-W) should')
-    print('equal the field exponent gap, 2.0519 - 1.7940 = +0.258')
+    print('equal the field exponent gap')
     for sub in tt.subset.unique():
         q = tt[tt.subset == sub].set_index('law')
         if SR2D in q.index and HW in q.index:
