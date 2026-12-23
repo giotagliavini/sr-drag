@@ -7,13 +7,13 @@ on a different held-out set. Here every structure has its constants refitted
 in every repetition's training half and is scored on that repetition's
 held-out families, so all structures meet the same 20 test sets.
 
-Structures, with how often each won a repetition of the search:
-  c / CSF                          won  9/20  (modal form)
-  a^CSF + b                        the --rep all pick
-  (CSF * a) + b                    won  2/20
-  (I_star_stl - a) * CSF + b       won  2/20 (two spellings)
-  log(I_star_stl + a^CSF)          won  1/20
-  I_star_stl + I_ratio_ac * a      won  1/20  (a CSF-free control)
+Tested structures:
+  c / CSF                          
+  a^CSF + b                        
+  (CSF * a) + b                    
+  (I_star_stl - a) * CSF + b       
+  log(I_star_stl + a^CSF)          
+  I_star_stl + I_ratio_ac * a      
 
     python src/p1_structures.py   ->  results/p1_hs<TAG>/structures.csv
 """
