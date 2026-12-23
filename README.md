@@ -105,4 +105,4 @@ The laboratory data and MASCDB are published under CC BY 4.0. The values taken f
 
 ## License
 
-MIT, for the code and the data (`LICENSE`).
+MIT for the code and for the results produced in this work (LICENSE). The laboratory and field data come from the sources listed above and remain under the terms of their original publications.
